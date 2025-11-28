@@ -3,7 +3,7 @@
 $DB_HOST = '127.0.0.1';
 $DB_USER = 'root';
 $DB_PASS = '';
-$DB_NAME = 'salsa_ff';
+$DB_NAME = 'fahmi_food';
 
 $mysqli = @new mysqli($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME);
 if ($mysqli->connect_errno) {
@@ -370,23 +370,26 @@ if ($kategori === 'semua') {
 <?php
 $html = ob_get_clean();
 
-// ------- OUTPUT: mPDF jika ada, fallback ke HTML print -------
-$autoload = __DIR__.'/vendor/autoload.php';
+// ------- OUTPUT: mPDF jika tersedia -------
+$autoload = __DIR__.'/../vendor/autoload.php'; // FIXED: naik satu folder dari /laporan ke /vendor
+
 if (file_exists($autoload)) {
   require_once $autoload;
 }
-if (class_exists('\\Mpdf\\Mpdf')) {
+
+if (class_exists('\Mpdf\Mpdf')) {
   try {
     $mpdf = new \Mpdf\Mpdf(['format' => 'A4-L']);
     $mpdf->WriteHTML($html);
     $fileName = 'Laporan_'.date('Ymd_His').'.pdf';
-    $mpdf->Output($fileName, 'I'); // inline
+    $mpdf->Output($fileName, 'I'); // tampilkan langsung di browser
     exit;
-  } catch (\Throwable $e) {
-    // fallback ke HTML kalau ada error mPDF
+  } catch (Throwable $e) {
+    echo "<pre>Error mPDF: ".$e->getMessage()."</pre>";
   }
 }
 
-// Fallback: tampilkan HTML dan auto-print
+// ------- FALLBACK: tampilkan HTML biasa -------
 echo $html;
 echo "<script>window.onload=function(){window.print();}</script>";
+?>

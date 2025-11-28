@@ -2,7 +2,7 @@
 // koneksi.php
 
 $host = '127.0.0.1'; // atau 'localhost'
-$dbname = 'salsa_ff';
+$dbname = 'fahmi_food';
 $user = 'root';
 $pass = ''; // Sesuaikan dengan password database, jika ada
 
